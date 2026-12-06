@@ -9,8 +9,9 @@
       "measured": "scaled off the plan image, about +/-3 cm",
       "assumed": "estimate; nothing on the plan gives it"
     },
-    "version": "0.6",
+    "version": "0.7",
     "changelog": [
+      "0.7 (2026-12-06): Banheiro seen from the hallway at the door; Escritório pulled back to the door, turned left",
       "0.6 (2026-12-06): camera stops for Terraço and Banheiro",
       "0.5 (2026-12-06): balcony parapet as one closed outline with a tangent fillet (was one box per segment)",
       "0.4 (2026-12-06): door leaves (hinge, swing, width) read from the plan; frame 0.03; Escritório camera moved clear of the open door",
@@ -2136,28 +2137,28 @@
       "id": "bathroom",
       "label": "Banheiro",
       "position": [
-        2.15,
+        2.95,
         1.6,
-        4.45
+        4.55
       ],
       "target": [
-        0.45,
-        0.75,
-        3.45
+        0.5,
+        0.8,
+        3.6
       ]
     },
     {
       "id": "workspace",
       "label": "Escritório",
       "position": [
-        2.2,
-        1.65,
-        7.1
+        2.42,
+        1.6,
+        7.2
       ],
       "target": [
-        0.0,
-        0.8,
-        5.3
+        0.06,
+        0.85,
+        6.74
       ]
     }
   ],

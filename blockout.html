@@ -73,7 +73,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 import { mergeGeometries, toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
 
-const BUILD = 'build 2026-12-06g · blockout';
+const BUILD = 'build 2026-12-06h · blockout';
 const $ = (id) => document.getElementById(id);
 const Q = new URLSearchParams(location.search);
 const DEG = Math.PI / 180;
@@ -516,8 +516,11 @@ function plan(p0, p1) {
     pts.push(...(r1 ? [hi, lo] : [lo, hi]));
   }
   pts.push(p1);
-  const end = pts.length - 1;                           // waypoints that crowd an end would make the path double back
-  pts = pts.filter((p, i) => i === 0 || i === end || (p.distanceTo(pts[0]) > 0.6 && p.distanceTo(pts[end]) > 0.6));
+  // a doorway point on the same side as an end, within 0.6 m of it, would make the path double back: drop it;
+  // one on the far side of the door keeps the crossing square to the door, so it stays unless it almost touches the end
+  const end = pts.length - 1, z0 = zoneAt(p0.x, p0.z), z1 = zoneAt(p1.x, p1.z);
+  const crowds = (p, q, zq) => { const d = p.distanceTo(q); return d < 0.25 || (d < 0.6 && zoneAt(p.x, p.z) === zq); };
+  pts = pts.filter((p, i) => i === 0 || i === end || (!crowds(p, pts[0], z0) && !crowds(p, pts[end], z1)));
   const curve = new THREE.CatmullRomCurve3(pts, false, 'centripetal');
   return { curve, mode, len: curve.getLength(), doors };
 }
