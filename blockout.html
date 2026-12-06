@@ -71,9 +71,9 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { mergeGeometries, toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
 
-const BUILD = 'build 2026-12-06e · blockout';
+const BUILD = 'build 2026-12-06g · blockout';
 const $ = (id) => document.getElementById(id);
 const Q = new URLSearchParams(location.search);
 const DEG = Math.PI / 180;
@@ -272,16 +272,20 @@ function buildOpening(w, o) {
     ob(r0, r0 + F, 0, h, ...d, MAT.frame); ob(r1 - F, r1, 0, h, ...d, MAT.frame);
     ob(r0, r1, h - F, h, ...d, MAT.frame); ob(r0, r1, 0, 0.015, ...d, MAT.frame);
     const pw = (r1 - r0 - 2 * F) / 2 + 0.03;            // two panels, 6 cm overlap, on two tracks
-    const panel = (s0, s1, k) => {
+    const panel = (s0, s1, k, parent = G.arch, glassParent = G.glass) => {
       const kk = [k - 0.02, k + 0.02];
-      ob(s0, s0 + P, 0.015, h - F, ...kk, MAT.frame); ob(s1 - P, s1, 0.015, h - F, ...kk, MAT.frame);
-      ob(s0, s1, h - F - P, h - F, ...kk, MAT.frame); ob(s0, s1, 0.015, 0.015 + 1.5 * P, ...kk, MAT.frame);
-      ob(s0 + P, s1 - P, 0.015 + 1.5 * P, h - F - P, k - 0.005, k + 0.005, MAT.glass, G.glass);
+      ob(s0, s0 + P, 0.015, h - F, ...kk, MAT.frame, parent); ob(s1 - P, s1, 0.015, h - F, ...kk, MAT.frame, parent);
+      ob(s0, s1, h - F - P, h - F, ...kk, MAT.frame, parent); ob(s0, s1, 0.015, 0.015 + 1.5 * P, ...kk, MAT.frame, parent);
+      ob(s0 + P, s1 - P, 0.015 + 1.5 * P, h - F - P, k - 0.005, k + 0.005, MAT.glass, glassParent);
     };
     panel(r0 + F, r0 + F + pw, mid - inSide * 0.03);    // fixed panel, outer track
-    panel(r1 - F - pw, r1 - F, mid + inSide * 0.03);    // sliding panel, inner track
+    const slide = new THREE.Group(); DOORS.add(slide);  // sliding panel, inner track: slides over the fixed one
+    panel(r1 - F - pw, r1 - F, mid + inSide * 0.03, slide, slide);
     const hs = r1 - F - pw + 0.012;                     // pull on the sliding panel's leading stile, indoors
-    ob(hs, hs + 0.02, 0.85, 1.3, mid + inSide * 0.05, mid + inSide * 0.075, MAT.dark);
+    ob(hs, hs + 0.02, 0.85, 1.3, mid + inSide * 0.05, mid + inSide * 0.075, MAT.dark, slide);
+    mergeLocal(slide);
+    slide.children.forEach(m => { if (m.material === MAT.glass) { m.castShadow = false; m.renderOrder = 2; } });
+    doorState[o.id] = { slide, axis: ax ? 'x' : 'z', dist: slideOpen(r1 - r0), w: 0, target: 0 };
   } else {                                              // casement window, closed
     const F = 0.05, S = 0.045, y0 = o.sill, y1 = o.head, d = [mid - 0.035, mid + 0.035];
     ob(r0, r0 + F, y0, y1, ...d, MAT.frame); ob(r1 - F, r1, y0, y1, ...d, MAT.frame);
@@ -334,16 +338,12 @@ for (const f of DATA.footprint) {
 {
   const b = DATA.outdoor.balcony;
   shapeFloor(b.inner_outline, 0.002, 'outdoor_tile', G.outdoor);
-  const pts = b.parapet.points, t = b.parapet.thickness;
-  const xs = b.inner_outline.map(p => p[0]), zs = b.inner_outline.map(p => p[1]);
-  const cx = xs.reduce((a, c) => a + c) / xs.length, cz = zs.reduce((a, c) => a + c) / zs.length;
-  for (let i = 0; i < pts.length - 1; i++) {
-    const [a, c] = [pts[i], pts[i + 1]];
-    const dx = c[0] - a[0], dz = c[1] - a[1], len = Math.hypot(dx, dz);
-    const nx = -dz / len, nz = dx / len;               // left normal
-    const side = ((a[0] + c[0]) / 2 - cx) * nx + ((a[1] + c[1]) / 2 - cz) * nz > 0 ? 1 : -1;
-    segBox(a, c, t, -SLAB, b.parapet.height, side * t / 2, MAT.exterior, G.outdoor);
-  }
+  // parapet: one solid raised from its closed outline (curve smooth-shaded, corners kept crisp)
+  const pp = b.parapet, top = pp.height;
+  const pg = new THREE.ExtrudeGeometry(new THREE.Shape(pp.outline.map(([x, z]) => new THREE.Vector2(x, z))),
+    { depth: top + SLAB, bevelEnabled: false, curveSegments: 1 });
+  const pm = mesh(toCreasedNormals(pg, 30 * DEG), MAT.exterior, G.outdoor);
+  pm.rotation.x = Math.PI / 2; pm.position.y = top;     // shape plane -> xz; extruded down to the slab underside
   // balcony slab
   const outline = b.inner_outline;
   const sg = new THREE.ExtrudeGeometry(new THREE.Shape(outline.map(([x, z]) => new THREE.Vector2(x, z))), { depth: SLAB, bevelEnabled: false });
@@ -460,7 +460,8 @@ for (const r of DATA.rooms) {
 }
 {
   const b = DATA.outdoor.balcony.inner_outline;
-  label(DATA.outdoor.balcony.label, b.reduce((a, p) => a + p[0], 0) / b.length + 0.6, 0.6, b.reduce((a, p) => a + p[1], 0) / b.length);
+  const bxs = b.map(p => p[0]), bzs = b.map(p => p[1]);   // label at the outline's box centre, nudged to the deep end
+  label(DATA.outdoor.balcony.label, (Math.min(...bxs) + Math.max(...bxs)) / 2 + 0.6, 0.6, (Math.min(...bzs) + Math.max(...bzs)) / 2);
   const t = DATA.outdoor.terrace;
   label(t.label, (t.x[0] + t.x[1]) / 2, 0.6, (t.z[0] + t.z[1]) / 2);
 }
@@ -472,11 +473,21 @@ function roomAt(x, z) {
   for (const r of DATA.rooms) for (const q of r.rects) if (x >= q.x[0] && x <= q.x[1] && z >= q.z[0] && z <= q.z[1]) return r.id;
   return null;
 }
-const LINKS = [];                                       // each doorway joins the rooms found 0.35 m either side of it
+function zoneAt(x, z) {                                // rooms, plus the terrace (outdoors, through the sliding door)
+  const r = roomAt(x, z); if (r) return r;
+  const t = DATA.outdoor.terrace;
+  return x >= t.x[0] && x <= t.x[1] && z >= t.z[0] && z <= t.z[1] ? 'terrace' : null;
+}
+function slideOpen(width) { return (width - 0.1) / 2 + 0.03 - 0.08; }   // how far a sliding panel travels = the gap it opens
+const LINKS = [];                                       // each doorway joins the zones found 0.35 m either side of it
 for (const d of DATA.doorways) {
-  const [cx, cz] = d.center, [nx, nz] = d.normal, s = 0.35;
+  let [cx, cz] = d.center; const [nx, nz] = d.normal, s = 0.35;
+  if (d.type === 'sliding_door') {                      // walk through the half that opens (the panel slides toward the low end)
+    const shift = d.width / 2 - 0.05 - slideOpen(d.width) / 2;
+    if (nz) cx += shift; else cz += shift;
+  }
   const a = [cx - nx * s, cz - nz * s], b = [cx + nx * s, cz + nz * s];
-  const ra = roomAt(...a), rb = roomAt(...b);
+  const ra = zoneAt(...a), rb = zoneAt(...b);
   if (ra && rb && ra !== rb) LINKS.push({ id: d.id, ra, rb, a, b });
 }
 function route(r0, r1) {                                // breadth-first over rooms -> [[from side, to side], ...]
@@ -494,7 +505,7 @@ function route(r0, r1) {                                // breadth-first over ro
   return steps;
 }
 function plan(p0, p1) {
-  const r0 = p0.y < H ? roomAt(p0.x, p0.z) : null, r1 = p1.y < H ? roomAt(p1.x, p1.z) : null;
+  const r0 = p0.y < H ? zoneAt(p0.x, p0.z) : null, r1 = p1.y < H ? zoneAt(p1.x, p1.z) : null;
   let pts = [p0], mode = r0 && r0 === r1 ? 'glide' : 'fly';
   const doors = [];
   if (r0 && r1 && r0 !== r1) {
@@ -534,7 +545,7 @@ function buildTween(p0, t0, p1, t1) {
   const L = P.slice(0, N).map((p, i) => p.distanceTo(P[i + 1]));      // real sample spacing
   const ds = len / N, k = Math.max(1, Math.round(1.5 / Math.max(ds, 1e-6)));
   const ua = Math.min(0.4, 1.5 / Math.max(len, 1e-6)), ub = Math.min(0.6, 2.5 / Math.max(len, 1e-6));
-  const direct = mode === 'glide' || (mode === 'walk' && len < 2.5);
+  const direct = mode === 'glide' || (mode === 'walk' && len < 3.0);
   const O = P.map((p, i) => {
     const u = i / N;
     if (direct) return mixYP(yp0, yp1, sstep(u, 0, 1));    // same room or a short step: one turn, start to end
@@ -597,14 +608,18 @@ controls.addEventListener('start', () => { tween = null; [...$('views').children
 let ceilingWanted = true, ceilAuto = null;
 $('t-ceil').onchange = (e) => ceilingWanted = e.target.checked;
 $('t-furn').onchange = (e) => G.furniture.visible = e.target.checked;
-$('t-doors').onchange = (e) => Object.values(doorState).forEach(d => { if (!d.front) d.target = e.target.checked ? 1 : 0; });
+$('t-doors').onchange = (e) => Object.values(doorState).forEach(d => {   // on: inside doors open; off: everything but the front door closes
+  if (d.front) return;
+  if (!e.target.checked) d.target = 0; else if (!d.slide) d.target = 1;
+});
 let lastNow = performance.now();
 function stepDoors(now) {                              // 0.9 s swing, eased
   const dt = Math.min(0.1, (now - lastNow) / 1000); lastNow = now;
   for (const d of Object.values(doorState)) {
     if (d.w === d.target) continue;
     d.w = d.target > d.w ? Math.min(1, d.w + dt / 0.9) : Math.max(0, d.w - dt / 0.9);
-    d.pivot.rotation.y = mixAng(d.a0, d.a1, ease(d.w));
+    if (d.slide) d.slide.position[d.axis] = -d.dist * ease(d.w);
+    else d.pivot.rotation.y = mixAng(d.a0, d.a1, ease(d.w));
   }
 }
 $('t-labels').onchange = (e) => $('labels').hidden = !e.target.checked;
