@@ -9,8 +9,9 @@
       "measured": "scaled off the plan image, about +/-3 cm",
       "assumed": "estimate; nothing on the plan gives it"
     },
-    "version": "0.3",
+    "version": "0.4",
     "changelog": [
+      "0.4 (2026-12-06): door leaves (hinge, swing, width) read from the plan; frame 0.03; Escritório camera moved clear of the open door",
       "0.3 (2026-12-06): Quarto view camera moved off the wardrobe, just inside the bedroom door",
       "0.2 (2026-12-06): utility top wall added (gap next to the hall cabinet); doorways list for camera routing",
       "0.1 (2026-12-06): first version from measurement sheet v1"
@@ -91,7 +92,8 @@
           "width": 0.624,
           "sill": 1.5,
           "head": 2.1,
-          "note": "casement, opens in"
+          "note": "casement, opens in",
+          "glass": "frosted (assumed)"
         },
         {
           "id": "WIN-work",
@@ -179,7 +181,26 @@
           "width": 1.024,
           "sill": 0.0,
           "head": 2.1,
-          "note": "entrance, opens into the hallway"
+          "note": "entrance, opens into the hallway",
+          "leaf": {
+            "hinge": [
+              4.133,
+              3.588
+            ],
+            "closed_dir": [
+              0,
+              1
+            ],
+            "open_dir": [
+              -1,
+              0
+            ],
+            "width": 0.964,
+            "thickness": 0.05,
+            "kind": "front",
+            "open_angle": 90,
+            "confidence": "hinge side and swing as drawn"
+          }
         }
       ]
     },
@@ -300,7 +321,26 @@
           "width": 0.8,
           "sill": 0.0,
           "head": 2.1,
-          "note": "opens into the bedroom, hinge east"
+          "note": "opens into the bedroom, hinge east",
+          "leaf": {
+            "hinge": [
+              3.406,
+              2.933
+            ],
+            "closed_dir": [
+              -1,
+              0
+            ],
+            "open_dir": [
+              0,
+              -1
+            ],
+            "width": 0.74,
+            "thickness": 0.04,
+            "kind": "interior",
+            "open_angle": 90,
+            "confidence": "hinge side and swing as drawn"
+          }
         }
       ]
     },
@@ -351,7 +391,26 @@
           "width": 0.776,
           "sill": 0.0,
           "head": 2.1,
-          "note": "opens into the bathroom"
+          "note": "opens into the bathroom",
+          "leaf": {
+            "hinge": [
+              2.467,
+              4.794
+            ],
+            "closed_dir": [
+              0,
+              -1
+            ],
+            "open_dir": [
+              -1,
+              0
+            ],
+            "width": 0.716,
+            "thickness": 0.04,
+            "kind": "interior",
+            "open_angle": 90,
+            "confidence": "hinge side and swing as drawn"
+          }
         }
       ]
     },
@@ -402,7 +461,26 @@
           "width": 0.776,
           "sill": 0.0,
           "head": 2.1,
-          "note": "opens into the workspace"
+          "note": "opens into the workspace",
+          "leaf": {
+            "hinge": [
+              2.473,
+              7.521
+            ],
+            "closed_dir": [
+              0,
+              -1
+            ],
+            "open_dir": [
+              -1,
+              0
+            ],
+            "width": 0.716,
+            "thickness": 0.04,
+            "kind": "interior",
+            "open_angle": 90,
+            "confidence": "hinge side and swing as drawn"
+          }
         }
       ]
     },
@@ -472,7 +550,26 @@
           "width": 0.836,
           "sill": 0.0,
           "head": 2.1,
-          "note": "opens into the utility room"
+          "note": "opens into the utility room",
+          "leaf": {
+            "hinge": [
+              3.806,
+              6.739
+            ],
+            "closed_dir": [
+              0,
+              1
+            ],
+            "open_dir": [
+              1,
+              0
+            ],
+            "width": 0.776,
+            "thickness": 0.04,
+            "kind": "interior",
+            "open_angle": 90,
+            "confidence": "hinge side and swing as drawn"
+          }
         }
       ]
     },
@@ -542,7 +639,26 @@
           "width": 0.667,
           "sill": 0.0,
           "head": 2.1,
-          "note": "opens into the pantry"
+          "note": "opens into the pantry",
+          "leaf": {
+            "hinge": [
+              5.485,
+              8.327
+            ],
+            "closed_dir": [
+              1,
+              0
+            ],
+            "open_dir": [
+              0,
+              -1
+            ],
+            "width": 0.607,
+            "thickness": 0.04,
+            "kind": "interior",
+            "open_angle": 90,
+            "confidence": "hinge side and swing as drawn"
+          }
         }
       ]
     }
@@ -1635,14 +1751,14 @@
       "id": "workspace",
       "label": "Escritório",
       "position": [
-        2.3,
+        2.2,
         1.65,
-        7.4
+        7.1
       ],
       "target": [
         0.0,
         0.8,
-        5.4
+        5.3
       ]
     }
   ],
