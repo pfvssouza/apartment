@@ -9,8 +9,9 @@
       "measured": "scaled off the plan image, about +/-3 cm",
       "assumed": "estimate; nothing on the plan gives it"
     },
-    "version": "0.1",
+    "version": "0.2",
     "changelog": [
+      "0.2 (2026-12-06): utility top wall added (gap next to the hall cabinet); doorways list for camera routing",
       "0.1 (2026-12-06): first version from measurement sheet v1"
     ]
   },
@@ -424,6 +425,25 @@
       "openings": []
     },
     {
+      "id": "util_N",
+      "kind": "interior",
+      "x": [
+        3.703,
+        4.133
+      ],
+      "z": [
+        6.57,
+        6.673
+      ],
+      "y": [
+        0.0,
+        2.7
+      ],
+      "along": "x",
+      "thickness": 0.103,
+      "openings": []
+    },
+    {
       "id": "util_W",
       "kind": "interior",
       "x": [
@@ -526,6 +546,125 @@
       ]
     }
   ],
+  "doorways": [
+    {
+      "id": "D-front",
+      "type": "door",
+      "center": [
+        4.288,
+        4.07
+      ],
+      "normal": [
+        1,
+        0
+      ],
+      "width": 1.024
+    },
+    {
+      "id": "D-bed",
+      "type": "door",
+      "center": [
+        3.036,
+        2.985
+      ],
+      "normal": [
+        0,
+        1
+      ],
+      "width": 0.8
+    },
+    {
+      "id": "D-bath",
+      "type": "door",
+      "center": [
+        2.521,
+        4.436
+      ],
+      "normal": [
+        1,
+        0
+      ],
+      "width": 0.776
+    },
+    {
+      "id": "D-work",
+      "type": "door",
+      "center": [
+        2.524,
+        7.164
+      ],
+      "normal": [
+        1,
+        0
+      ],
+      "width": 0.776
+    },
+    {
+      "id": "D-util",
+      "type": "door",
+      "center": [
+        3.755,
+        7.127
+      ],
+      "normal": [
+        1,
+        0
+      ],
+      "width": 0.836
+    },
+    {
+      "id": "D-pantry",
+      "type": "door",
+      "center": [
+        5.788,
+        8.376
+      ],
+      "normal": [
+        0,
+        1
+      ],
+      "width": 0.667
+    },
+    {
+      "id": "SD-balc",
+      "type": "sliding_door",
+      "center": [
+        2.512,
+        -0.103
+      ],
+      "normal": [
+        0,
+        1
+      ],
+      "width": 1.97
+    },
+    {
+      "id": "SD-terr",
+      "type": "sliding_door",
+      "center": [
+        4.585,
+        12.324
+      ],
+      "normal": [
+        0,
+        1
+      ],
+      "width": 3.109
+    },
+    {
+      "id": "P-hall-living",
+      "type": "passage",
+      "center": [
+        3.139,
+        8.373
+      ],
+      "normal": [
+        0,
+        1
+      ],
+      "width": 1.127
+    }
+  ],
   "shower_glass": {
     "x": [
       0.867,
@@ -603,7 +742,7 @@
           ],
           "z": [
             3.036,
-            6.673
+            6.57
           ]
         },
         {
@@ -612,12 +751,12 @@
             3.703
           ],
           "z": [
-            6.673,
+            6.57,
             8.424
           ]
         }
       ],
-      "measured_area_m2": 7.64
+      "measured_area_m2": 7.59
     },
     {
       "id": "workspace",
