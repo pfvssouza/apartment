@@ -1,0 +1,1519 @@
+{
+  "meta": {
+    "name": "Apartamento (test project)",
+    "source": "references/PlantaBaixa.png: a floor plan found online, not the owner's; no dimension lines",
+    "scale": "165 px = 1 m, fitted to the 7 labelled room areas (plan/measurement_sheet_v1.png, approved 2026-12-06)",
+    "generator": "plan/build_json.py (edit the generator, not this file)",
+    "units": "metres; angles in degrees",
+    "confidence_legend": {
+      "measured": "scaled off the plan image, about +/-3 cm",
+      "assumed": "estimate; nothing on the plan gives it"
+    },
+    "version": "0.1",
+    "changelog": [
+      "0.1 (2026-12-06): first version from measurement sheet v1"
+    ]
+  },
+  "coordinate_system": {
+    "convention": "Y-up, right-handed (Three.js / glTF). Blender: (x, y, z) -> (x, -z, y)",
+    "compass": "Plan up = north (assumed; the owner may re-orient later)",
+    "origin": "Inside north-west corner of the bedroom, at finished floor level",
+    "x": "East",
+    "y": "Up from the finished floor",
+    "z": "South",
+    "positions": "[x, y, z] is an object's footprint centre at floor level; size is [width, height, depth] before rotation",
+    "rotation_y": "Way the object's front faces: 0 = south (+z), 90 = east, 180 = north, 270 = west",
+    "image_mapping": "x = (px - 240) / 165, z = (py - 333) / 165 in references/PlantaBaixa.png pixels"
+  },
+  "levels": {
+    "floor": 0.0,
+    "ceiling": 2.7,
+    "slab_thickness": 0.2,
+    "door_head": 2.1,
+    "sliding_door_head": 2.4,
+    "window_sill": 1.0,
+    "window_head": 2.1,
+    "bathroom_window_sill": 1.5,
+    "parapet": 1.1,
+    "shower_glass_top": 2.0,
+    "confidence": "assumed (approved on measurement sheet v1)"
+  },
+  "footprint": [
+    {
+      "x": [
+        -0.212,
+        4.442
+      ],
+      "z": [
+        -0.206,
+        6.382
+      ]
+    },
+    {
+      "x": [
+        -0.212,
+        7.012
+      ],
+      "z": [
+        6.382,
+        12.43
+      ]
+    }
+  ],
+  "walls": [
+    {
+      "id": "W",
+      "kind": "exterior",
+      "x": [
+        -0.212,
+        0.0
+      ],
+      "z": [
+        -0.206,
+        12.43
+      ],
+      "y": [
+        0.0,
+        2.7
+      ],
+      "along": "z",
+      "thickness": 0.212,
+      "openings": [
+        {
+          "id": "WIN-bath",
+          "type": "window",
+          "range": [
+            4.303,
+            4.927
+          ],
+          "width": 0.624,
+          "sill": 1.5,
+          "head": 2.1,
+          "note": "casement, opens in"
+        },
+        {
+          "id": "WIN-work",
+          "type": "window",
+          "range": [
+            6.679,
+            7.715
+          ],
+          "width": 1.036,
+          "sill": 1.0,
+          "head": 2.1,
+          "note": "casement, opens in"
+        },
+        {
+          "id": "WIN-liv",
+          "type": "window",
+          "range": [
+            8.891,
+            9.927
+          ],
+          "width": 1.036,
+          "sill": 1.0,
+          "head": 2.1,
+          "note": "casement, opens in"
+        }
+      ]
+    },
+    {
+      "id": "N",
+      "kind": "exterior",
+      "x": [
+        0.0,
+        4.133
+      ],
+      "z": [
+        -0.206,
+        0.0
+      ],
+      "y": [
+        0.0,
+        2.7
+      ],
+      "along": "x",
+      "thickness": 0.206,
+      "openings": [
+        {
+          "id": "SD-balc",
+          "type": "sliding_door",
+          "range": [
+            1.527,
+            3.497
+          ],
+          "width": 1.97,
+          "sill": 0.0,
+          "head": 2.4,
+          "note": "bedroom to balcony"
+        }
+      ]
+    },
+    {
+      "id": "E1",
+      "kind": "exterior",
+      "x": [
+        4.133,
+        4.442
+      ],
+      "z": [
+        -0.206,
+        6.382
+      ],
+      "y": [
+        0.0,
+        2.7
+      ],
+      "along": "z",
+      "thickness": 0.309,
+      "openings": [
+        {
+          "id": "D-front",
+          "type": "door",
+          "range": [
+            3.558,
+            4.582
+          ],
+          "width": 1.024,
+          "sill": 0.0,
+          "head": 2.1,
+          "note": "entrance, opens into the hallway"
+        }
+      ]
+    },
+    {
+      "id": "N2a",
+      "kind": "exterior",
+      "x": [
+        4.133,
+        5.37
+      ],
+      "z": [
+        6.382,
+        6.673
+      ],
+      "y": [
+        0.0,
+        2.7
+      ],
+      "along": "x",
+      "thickness": 0.291,
+      "openings": []
+    },
+    {
+      "id": "N2b",
+      "kind": "exterior",
+      "x": [
+        5.37,
+        7.012
+      ],
+      "z": [
+        6.382,
+        6.588
+      ],
+      "y": [
+        0.0,
+        2.7
+      ],
+      "along": "x",
+      "thickness": 0.206,
+      "openings": []
+    },
+    {
+      "id": "E2",
+      "kind": "exterior",
+      "x": [
+        6.806,
+        7.012
+      ],
+      "z": [
+        6.588,
+        12.43
+      ],
+      "y": [
+        0.0,
+        2.7
+      ],
+      "along": "z",
+      "thickness": 0.206,
+      "openings": []
+    },
+    {
+      "id": "S",
+      "kind": "exterior",
+      "x": [
+        -0.212,
+        6.806
+      ],
+      "z": [
+        12.218,
+        12.43
+      ],
+      "y": [
+        0.0,
+        2.7
+      ],
+      "along": "x",
+      "thickness": 0.212,
+      "openings": [
+        {
+          "id": "SD-terr",
+          "type": "sliding_door",
+          "range": [
+            3.03,
+            6.139
+          ],
+          "width": 3.109,
+          "sill": 0.0,
+          "head": 2.4,
+          "note": "living room to terrace"
+        }
+      ]
+    },
+    {
+      "id": "bed_S",
+      "kind": "interior",
+      "x": [
+        0.0,
+        4.133
+      ],
+      "z": [
+        2.933,
+        3.036
+      ],
+      "y": [
+        0.0,
+        2.7
+      ],
+      "along": "x",
+      "thickness": 0.103,
+      "openings": [
+        {
+          "id": "D-bed",
+          "type": "door",
+          "range": [
+            2.636,
+            3.436
+          ],
+          "width": 0.8,
+          "sill": 0.0,
+          "head": 2.1,
+          "note": "opens into the bedroom, hinge east"
+        }
+      ]
+    },
+    {
+      "id": "shower_N",
+      "kind": "interior",
+      "x": [
+        0.0,
+        0.921
+      ],
+      "z": [
+        3.036,
+        3.261
+      ],
+      "y": [
+        0.0,
+        2.7
+      ],
+      "along": "x",
+      "thickness": 0.224,
+      "openings": []
+    },
+    {
+      "id": "bath_E",
+      "kind": "interior",
+      "x": [
+        2.467,
+        2.576
+      ],
+      "z": [
+        3.036,
+        4.921
+      ],
+      "y": [
+        0.0,
+        2.7
+      ],
+      "along": "z",
+      "thickness": 0.109,
+      "openings": [
+        {
+          "id": "D-bath",
+          "type": "door",
+          "range": [
+            4.048,
+            4.824
+          ],
+          "width": 0.776,
+          "sill": 0.0,
+          "head": 2.1,
+          "note": "opens into the bathroom"
+        }
+      ]
+    },
+    {
+      "id": "bath_S",
+      "kind": "interior",
+      "x": [
+        0.0,
+        2.576
+      ],
+      "z": [
+        4.921,
+        5.024
+      ],
+      "y": [
+        0.0,
+        2.7
+      ],
+      "along": "x",
+      "thickness": 0.103,
+      "openings": []
+    },
+    {
+      "id": "work_E",
+      "kind": "interior",
+      "x": [
+        2.473,
+        2.576
+      ],
+      "z": [
+        5.024,
+        8.321
+      ],
+      "y": [
+        0.0,
+        2.7
+      ],
+      "along": "z",
+      "thickness": 0.103,
+      "openings": [
+        {
+          "id": "D-work",
+          "type": "door",
+          "range": [
+            6.776,
+            7.552
+          ],
+          "width": 0.776,
+          "sill": 0.0,
+          "head": 2.1,
+          "note": "opens into the workspace"
+        }
+      ]
+    },
+    {
+      "id": "work_S",
+      "kind": "interior",
+      "x": [
+        0.0,
+        2.576
+      ],
+      "z": [
+        8.321,
+        8.424
+      ],
+      "y": [
+        0.0,
+        2.7
+      ],
+      "along": "x",
+      "thickness": 0.103,
+      "openings": []
+    },
+    {
+      "id": "util_W",
+      "kind": "interior",
+      "x": [
+        3.703,
+        3.806
+      ],
+      "z": [
+        6.673,
+        8.424
+      ],
+      "y": [
+        0.0,
+        2.7
+      ],
+      "along": "z",
+      "thickness": 0.103,
+      "openings": [
+        {
+          "id": "D-util",
+          "type": "door",
+          "range": [
+            6.709,
+            7.545
+          ],
+          "width": 0.836,
+          "sill": 0.0,
+          "head": 2.1,
+          "note": "opens into the utility room"
+        }
+      ]
+    },
+    {
+      "id": "util_S",
+      "kind": "interior",
+      "x": [
+        3.806,
+        5.267
+      ],
+      "z": [
+        8.309,
+        8.424
+      ],
+      "y": [
+        0.0,
+        2.7
+      ],
+      "along": "x",
+      "thickness": 0.115,
+      "openings": []
+    },
+    {
+      "id": "util_E",
+      "kind": "interior",
+      "x": [
+        5.267,
+        5.37
+      ],
+      "z": [
+        6.588,
+        8.424
+      ],
+      "y": [
+        0.0,
+        2.7
+      ],
+      "along": "z",
+      "thickness": 0.103,
+      "openings": []
+    },
+    {
+      "id": "pantry_S",
+      "kind": "interior",
+      "x": [
+        5.37,
+        6.806
+      ],
+      "z": [
+        8.327,
+        8.424
+      ],
+      "y": [
+        0.0,
+        2.7
+      ],
+      "along": "x",
+      "thickness": 0.097,
+      "openings": [
+        {
+          "id": "D-pantry",
+          "type": "door",
+          "range": [
+            5.455,
+            6.121
+          ],
+          "width": 0.667,
+          "sill": 0.0,
+          "head": 2.1,
+          "note": "opens into the pantry"
+        }
+      ]
+    }
+  ],
+  "shower_glass": {
+    "x": [
+      0.867,
+      0.921
+    ],
+    "z": [
+      3.261,
+      4.921
+    ],
+    "y": [
+      0.0,
+      2.0
+    ],
+    "note": "fixed pane with a pivot door, as drawn"
+  },
+  "rooms": [
+    {
+      "id": "bedroom",
+      "label": "Quarto",
+      "plan_area_m2": 12.0,
+      "floor": "wood",
+      "rects": [
+        {
+          "x": [
+            0.0,
+            4.133
+          ],
+          "z": [
+            0.0,
+            2.933
+          ]
+        }
+      ],
+      "measured_area_m2": 12.12
+    },
+    {
+      "id": "bathroom",
+      "label": "Banheiro",
+      "plan_area_m2": 4.3,
+      "floor": "tile",
+      "rects": [
+        {
+          "x": [
+            0.0,
+            0.921
+          ],
+          "z": [
+            3.261,
+            4.921
+          ]
+        },
+        {
+          "x": [
+            0.921,
+            2.467
+          ],
+          "z": [
+            3.036,
+            4.921
+          ]
+        }
+      ],
+      "measured_area_m2": 4.44
+    },
+    {
+      "id": "hallway",
+      "label": "Corredor",
+      "plan_area_m2": 7.4,
+      "floor": "wood",
+      "rects": [
+        {
+          "x": [
+            2.576,
+            4.133
+          ],
+          "z": [
+            3.036,
+            6.673
+          ]
+        },
+        {
+          "x": [
+            2.576,
+            3.703
+          ],
+          "z": [
+            6.673,
+            8.424
+          ]
+        }
+      ],
+      "measured_area_m2": 7.64
+    },
+    {
+      "id": "workspace",
+      "label": "Escritório",
+      "plan_area_m2": 7.8,
+      "floor": "wood",
+      "rects": [
+        {
+          "x": [
+            0.0,
+            2.473
+          ],
+          "z": [
+            5.024,
+            8.321
+          ]
+        }
+      ],
+      "measured_area_m2": 8.15
+    },
+    {
+      "id": "utility",
+      "label": "Lavanderia",
+      "plan_area_m2": 2.3,
+      "floor": "tile",
+      "rects": [
+        {
+          "x": [
+            3.806,
+            5.267
+          ],
+          "z": [
+            6.673,
+            8.309
+          ]
+        }
+      ],
+      "measured_area_m2": 2.39
+    },
+    {
+      "id": "pantry",
+      "label": "Despensa",
+      "plan_area_m2": 2.2,
+      "floor": "tile",
+      "rects": [
+        {
+          "x": [
+            5.37,
+            6.806
+          ],
+          "z": [
+            6.588,
+            8.327
+          ]
+        }
+      ],
+      "measured_area_m2": 2.5
+    },
+    {
+      "id": "living",
+      "label": "Sala / Cozinha",
+      "plan_area_m2": 26.5,
+      "floor": "wood",
+      "rects": [
+        {
+          "x": [
+            0.0,
+            6.806
+          ],
+          "z": [
+            8.424,
+            12.218
+          ]
+        }
+      ],
+      "measured_area_m2": 25.82
+    }
+  ],
+  "thresholds": [
+    {
+      "x": [
+        2.576,
+        4.133
+      ],
+      "z": [
+        2.933,
+        3.036
+      ],
+      "floor": "wood"
+    },
+    {
+      "x": [
+        2.467,
+        2.576
+      ],
+      "z": [
+        4.048,
+        4.824
+      ],
+      "floor": "tile"
+    },
+    {
+      "x": [
+        2.473,
+        2.576
+      ],
+      "z": [
+        6.776,
+        7.552
+      ],
+      "floor": "wood"
+    },
+    {
+      "x": [
+        3.703,
+        3.806
+      ],
+      "z": [
+        6.709,
+        7.545
+      ],
+      "floor": "tile"
+    },
+    {
+      "x": [
+        5.455,
+        6.121
+      ],
+      "z": [
+        8.327,
+        8.424
+      ],
+      "floor": "tile"
+    },
+    {
+      "x": [
+        2.576,
+        3.703
+      ],
+      "z": [
+        8.321,
+        8.424
+      ],
+      "floor": "wood"
+    },
+    {
+      "x": [
+        1.527,
+        3.497
+      ],
+      "z": [
+        -0.206,
+        0.0
+      ],
+      "floor": "wood"
+    },
+    {
+      "x": [
+        3.03,
+        6.139
+      ],
+      "z": [
+        12.218,
+        12.43
+      ],
+      "floor": "wood"
+    },
+    {
+      "x": [
+        4.133,
+        4.442
+      ],
+      "z": [
+        3.558,
+        4.582
+      ],
+      "floor": "wood"
+    }
+  ],
+  "outdoor": {
+    "balcony": {
+      "label": "Varanda",
+      "floor": "outdoor_tile",
+      "inner_outline": [
+        [
+          0.0,
+          -0.206
+        ],
+        [
+          0.0,
+          -0.309
+        ],
+        [
+          0.01,
+          -0.4
+        ],
+        [
+          0.041,
+          -0.487
+        ],
+        [
+          0.09,
+          -0.565
+        ],
+        [
+          0.158,
+          -0.63
+        ],
+        [
+          4.236,
+          -1.351
+        ],
+        [
+          4.236,
+          -0.206
+        ]
+      ],
+      "parapet": {
+        "points": [
+          [
+            0.0,
+            -0.206
+          ],
+          [
+            0.0,
+            -0.309
+          ],
+          [
+            0.01,
+            -0.4
+          ],
+          [
+            0.041,
+            -0.487
+          ],
+          [
+            0.09,
+            -0.565
+          ],
+          [
+            0.158,
+            -0.63
+          ],
+          [
+            4.236,
+            -1.351
+          ],
+          [
+            4.236,
+            -0.206
+          ]
+        ],
+        "thickness": 0.212,
+        "height": 1.1,
+        "side": "outside of the outline"
+      },
+      "note": "narrow wedge, 0.44-1.11 m deep as drawn; side walls may really be full height (open)"
+    },
+    "terrace": {
+      "label": "Terraço",
+      "floor": "outdoor_tile",
+      "x": [
+        -0.212,
+        6.806
+      ],
+      "z": [
+        12.43,
+        14.43
+      ],
+      "east_wall": {
+        "x": [
+          6.806,
+          7.012
+        ],
+        "z": [
+          12.43,
+          14.43
+        ],
+        "height": 1.1
+      },
+      "railing": "glass, 1.10 high, on the south and west edges (assumed)",
+      "confidence": "depth assumed 2.00 m: the plan is cut off"
+    },
+    "view": "sky for now; maybe a city skyline later (open)"
+  },
+  "floors": {
+    "wood": "long planks, as drawn (bedroom, hallway, workspace, living/kitchen)",
+    "tile": "square tiles, as drawn (bathroom, utility, pantry)",
+    "outdoor_tile": "large square tiles, about 0.62 m (balcony, terrace)"
+  },
+  "furniture": [
+    {
+      "id": "bed",
+      "label": "Cama king",
+      "kind": "bed",
+      "position": [
+        1.148,
+        0.0,
+        1.439
+      ],
+      "size": [
+        1.848,
+        0.5,
+        2.248
+      ],
+      "rotation_y": 90,
+      "confidence": "measured footprint; headboard on the west wall"
+    },
+    {
+      "id": "wardrobe_bed",
+      "label": "Guarda-roupa",
+      "kind": "wardrobe",
+      "position": [
+        3.818,
+        0.0,
+        1.888
+      ],
+      "size": [
+        2.091,
+        2.4,
+        0.63
+      ],
+      "rotation_y": 270,
+      "confidence": "measured; height assumed (to ceiling minus 0.30)"
+    },
+    {
+      "id": "desk_bed",
+      "label": "Penteadeira / mesa",
+      "kind": "desk",
+      "position": [
+        3.842,
+        0.0,
+        0.418
+      ],
+      "size": [
+        0.788,
+        0.75,
+        0.582
+      ],
+      "rotation_y": 270,
+      "confidence": "measured"
+    },
+    {
+      "id": "chair_bed",
+      "label": "Banqueta",
+      "kind": "stool",
+      "position": [
+        3.367,
+        0.0,
+        0.421
+      ],
+      "size": [
+        0.394,
+        0.45,
+        0.37
+      ],
+      "rotation_y": 90,
+      "confidence": "measured"
+    },
+    {
+      "id": "toilet",
+      "label": "Vaso sanitário",
+      "kind": "toilet",
+      "position": [
+        1.282,
+        0.0,
+        3.345
+      ],
+      "size": [
+        0.43,
+        0.4,
+        0.618
+      ],
+      "rotation_y": 0,
+      "confidence": "measured"
+    },
+    {
+      "id": "vanity",
+      "label": "Bancada com cuba",
+      "kind": "vanity",
+      "position": [
+        2.042,
+        0.0,
+        3.291
+      ],
+      "size": [
+        0.848,
+        0.85,
+        0.509
+      ],
+      "rotation_y": 0,
+      "confidence": "measured"
+    },
+    {
+      "id": "shower",
+      "label": "Box",
+      "kind": "shower_tray",
+      "position": [
+        0.433,
+        0.0,
+        4.091
+      ],
+      "size": [
+        1.661,
+        0.02,
+        0.867
+      ],
+      "rotation_y": 90,
+      "confidence": "measured"
+    },
+    {
+      "id": "cab_work",
+      "label": "Armário baixo",
+      "kind": "cabinet_low",
+      "position": [
+        1.23,
+        0.0,
+        5.233
+      ],
+      "size": [
+        2.448,
+        0.8,
+        0.418
+      ],
+      "rotation_y": 0,
+      "confidence": "measured; height assumed"
+    },
+    {
+      "id": "armchair",
+      "label": "Poltrona",
+      "kind": "armchair",
+      "position": [
+        0.667,
+        0.0,
+        6.012
+      ],
+      "size": [
+        0.812,
+        0.8,
+        0.812
+      ],
+      "rotation_y": 45.0,
+      "confidence": "drawn rotated 45 degrees; size assumed 0.80"
+    },
+    {
+      "id": "desk_work",
+      "label": "Mesa de trabalho",
+      "kind": "desk",
+      "position": [
+        0.806,
+        0.0,
+        8.0
+      ],
+      "size": [
+        1.6,
+        0.75,
+        0.594
+      ],
+      "rotation_y": 180,
+      "confidence": "measured"
+    },
+    {
+      "id": "chair_work",
+      "label": "Cadeira de escritório",
+      "kind": "office_chair",
+      "position": [
+        0.848,
+        0.0,
+        7.503
+      ],
+      "size": [
+        0.606,
+        0.95,
+        0.497
+      ],
+      "rotation_y": 0,
+      "confidence": "measured"
+    },
+    {
+      "id": "closet_work",
+      "label": "Armário alto",
+      "kind": "wardrobe",
+      "position": [
+        2.039,
+        0.0,
+        8.003
+      ],
+      "size": [
+        0.818,
+        2.2,
+        0.6
+      ],
+      "rotation_y": 180,
+      "confidence": "measured; height assumed"
+    },
+    {
+      "id": "cab_hall",
+      "label": "Armário do corredor",
+      "kind": "wardrobe",
+      "position": [
+        3.918,
+        0.0,
+        5.733
+      ],
+      "size": [
+        1.673,
+        2.2,
+        0.43
+      ],
+      "rotation_y": 270,
+      "confidence": "measured; height assumed"
+    },
+    {
+      "id": "washer",
+      "label": "Lava e seca",
+      "kind": "washer",
+      "position": [
+        4.188,
+        0.0,
+        7.973
+      ],
+      "size": [
+        0.727,
+        0.85,
+        0.685
+      ],
+      "rotation_y": 180,
+      "confidence": "measured"
+    },
+    {
+      "id": "fridge",
+      "label": "Geladeira",
+      "kind": "fridge",
+      "position": [
+        5.758,
+        0.0,
+        7.127
+      ],
+      "size": [
+        0.667,
+        1.85,
+        0.703
+      ],
+      "rotation_y": 0,
+      "confidence": "measured; height assumed"
+    },
+    {
+      "id": "shelves_pantry",
+      "label": "Prateleiras",
+      "kind": "shelves",
+      "position": [
+        6.624,
+        0.0,
+        7.458
+      ],
+      "size": [
+        1.739,
+        2.2,
+        0.364
+      ],
+      "rotation_y": 270,
+      "confidence": "measured; height assumed"
+    },
+    {
+      "id": "sideboard",
+      "label": "Rack / aparador",
+      "kind": "cabinet_low",
+      "position": [
+        1.282,
+        0.0,
+        8.585
+      ],
+      "size": [
+        2.479,
+        0.5,
+        0.309
+      ],
+      "rotation_y": 0,
+      "confidence": "measured; height assumed"
+    },
+    {
+      "id": "sofa",
+      "label": "Sofá",
+      "kind": "sofa",
+      "position": [
+        1.248,
+        0.0,
+        11.809
+      ],
+      "size": [
+        2.497,
+        0.8,
+        0.818
+      ],
+      "rotation_y": 180,
+      "confidence": "measured"
+    },
+    {
+      "id": "sofa_chaise",
+      "label": "Chaise",
+      "kind": "sofa_chaise",
+      "position": [
+        0.488,
+        0.0,
+        11.052
+      ],
+      "size": [
+        0.879,
+        0.42,
+        0.697
+      ],
+      "rotation_y": 180,
+      "confidence": "measured"
+    },
+    {
+      "id": "table",
+      "label": "Mesa de jantar oval",
+      "kind": "table_oval",
+      "position": [
+        4.467,
+        0.0,
+        10.288
+      ],
+      "size": [
+        1.115,
+        0.75,
+        1.861
+      ],
+      "rotation_y": 0,
+      "confidence": "measured"
+    },
+    {
+      "id": "kitchen_tall",
+      "label": "Torre quente",
+      "kind": "tall_unit",
+      "position": [
+        6.485,
+        0.0,
+        8.712
+      ],
+      "size": [
+        0.564,
+        2.2,
+        0.642
+      ],
+      "rotation_y": 270,
+      "confidence": "measured; height assumed"
+    },
+    {
+      "id": "kitchen_dw",
+      "label": "Lava-louças",
+      "kind": "counter",
+      "position": [
+        6.485,
+        0.0,
+        9.303
+      ],
+      "size": [
+        0.618,
+        0.9,
+        0.642
+      ],
+      "rotation_y": 270,
+      "confidence": "measured"
+    },
+    {
+      "id": "kitchen_sink",
+      "label": "Pia",
+      "kind": "counter_sink",
+      "position": [
+        6.485,
+        0.0,
+        9.921
+      ],
+      "size": [
+        0.618,
+        0.9,
+        0.642
+      ],
+      "rotation_y": 270,
+      "confidence": "measured"
+    },
+    {
+      "id": "kitchen_c1",
+      "label": "Bancada",
+      "kind": "counter",
+      "position": [
+        6.485,
+        0.0,
+        10.542
+      ],
+      "size": [
+        0.624,
+        0.9,
+        0.642
+      ],
+      "rotation_y": 270,
+      "confidence": "measured"
+    },
+    {
+      "id": "kitchen_hob",
+      "label": "Cooktop",
+      "kind": "counter_hob",
+      "position": [
+        6.485,
+        0.0,
+        11.218
+      ],
+      "size": [
+        0.727,
+        0.9,
+        0.642
+      ],
+      "rotation_y": 270,
+      "confidence": "measured"
+    },
+    {
+      "id": "kitchen_c2",
+      "label": "Bancada",
+      "kind": "counter",
+      "position": [
+        6.485,
+        0.0,
+        11.9
+      ],
+      "size": [
+        0.636,
+        0.9,
+        0.642
+      ],
+      "rotation_y": 270,
+      "confidence": "measured"
+    },
+    {
+      "id": "chair_dining_1",
+      "label": "Cadeira",
+      "kind": "dining_chair",
+      "position": [
+        3.952,
+        0.0,
+        9.515
+      ],
+      "size": [
+        0.497,
+        0.8,
+        0.497
+      ],
+      "rotation_y": 33.7,
+      "confidence": "position measured; faces the table"
+    },
+    {
+      "id": "chair_dining_2",
+      "label": "Cadeira",
+      "kind": "dining_chair",
+      "position": [
+        4.982,
+        0.0,
+        9.515
+      ],
+      "size": [
+        0.497,
+        0.8,
+        0.497
+      ],
+      "rotation_y": 326.3,
+      "confidence": "position measured; faces the table"
+    },
+    {
+      "id": "chair_dining_3",
+      "label": "Cadeira",
+      "kind": "dining_chair",
+      "position": [
+        3.952,
+        0.0,
+        11.061
+      ],
+      "size": [
+        0.497,
+        0.8,
+        0.497
+      ],
+      "rotation_y": 146.3,
+      "confidence": "position measured; faces the table"
+    },
+    {
+      "id": "chair_dining_4",
+      "label": "Cadeira",
+      "kind": "dining_chair",
+      "position": [
+        4.982,
+        0.0,
+        11.061
+      ],
+      "size": [
+        0.497,
+        0.8,
+        0.497
+      ],
+      "rotation_y": 213.7,
+      "confidence": "position measured; faces the table"
+    }
+  ],
+  "suggested_camera_views": [
+    {
+      "id": "overview",
+      "label": "Visão geral",
+      "position": [
+        3.4,
+        19.0,
+        13.5
+      ],
+      "target": [
+        3.4,
+        0.0,
+        6.5
+      ]
+    },
+    {
+      "id": "living",
+      "label": "Sala",
+      "position": [
+        6.0,
+        1.6,
+        8.8
+      ],
+      "target": [
+        1.2,
+        0.8,
+        11.5
+      ]
+    },
+    {
+      "id": "kitchen",
+      "label": "Cozinha",
+      "position": [
+        1.2,
+        1.6,
+        10.2
+      ],
+      "target": [
+        6.5,
+        1.0,
+        10.3
+      ]
+    },
+    {
+      "id": "hall",
+      "label": "Entrada",
+      "position": [
+        3.3,
+        1.6,
+        3.3
+      ],
+      "target": [
+        3.0,
+        1.1,
+        9.5
+      ]
+    },
+    {
+      "id": "bedroom",
+      "label": "Quarto",
+      "position": [
+        3.9,
+        1.6,
+        2.7
+      ],
+      "target": [
+        0.5,
+        0.7,
+        0.8
+      ]
+    },
+    {
+      "id": "workspace",
+      "label": "Escritório",
+      "position": [
+        2.3,
+        1.65,
+        7.4
+      ],
+      "target": [
+        0.0,
+        0.8,
+        5.4
+      ]
+    }
+  ],
+  "open_questions": [
+    "Compass: plan up = north is assumed",
+    "Terrace depth (plan cut off): 2.00 assumed",
+    "Balcony side walls: parapet or full height",
+    "Strip behind the shower (0.22 m, drawn as a boxed niche): niche, duct or solid wall",
+    "Small boxed shelf at the top of the pantry wall: high shelf or niche",
+    "Kitchen tall unit (north end of the run): oven tower assumed",
+    "Upper kitchen cabinets: none drawn",
+    "Lighting: none drawn"
+  ]
+}
